@@ -1,0 +1,33 @@
+mcp_servers:
+  graphing:
+    args:
+    - run
+    - -i
+    - --rm
+    - mcp/graphing
+    command: docker
+    transport: stdio
+  tavily:
+    args:
+    - run
+    - -i
+    - --rm
+    - -e
+    - TAVILY_API_KEY=$TAVILY_API_KEY
+    - mcp/tavily
+    command: docker
+    transport: stdio
+  wikipedia:
+    args:
+    - wikipedia-mcp
+    command: uvx
+    transport: stdio
+model:
+  api_key: $DEEPINFRA_API_KEY
+  name: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
+  temperature: 0.5
+  url: https://api.deepinfra.com/v1/openai
+system_prompt: You are a helpful assistant
+tool_prompt_hints:
+  graphing: Output the final URL where the graph is wrapped in a display URL for markdown
+    like![graph](https://example.com/graph.png)
